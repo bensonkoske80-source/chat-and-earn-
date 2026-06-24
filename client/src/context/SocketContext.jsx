@@ -11,7 +11,8 @@ export function SocketProvider({ children }) {
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    const newSocket = io('/', {
+    const apiUrl = import.meta.env.VITE_API_URL || '';
+    const newSocket = io(apiUrl || '/', {
       transports: ['websocket', 'polling'],
     });
 
